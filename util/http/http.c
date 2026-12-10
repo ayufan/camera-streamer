@@ -98,7 +98,7 @@ void *http_enum_params(http_worker_t *worker, FILE *stream, http_param_fn fn, vo
 static void *http_get_param_fn(struct http_worker_s *worker, FILE *stream, const char *key, const char *value, void *opaque)
 {
   if (!strcmp(key, opaque))
-    return (void*)strdup(value);
+    return (void*)strdup(value ? value : "");
 
   return NULL;
 }
